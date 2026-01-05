@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>是不是 - 情景对话练习 | "Shì Bú Shì" Scenario Practice</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* 头部样式 */
+        header {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(to right, #4a6fa5, #2c4d80);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(44, 77, 128, 0.2);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* 语言切换器 */
+        .language-switcher {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .lang-btn {
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .lang-btn:first-child {
+            border-radius: 8px 0 0 8px;
+            border-right: none;
+        }
+        
+        .lang-btn:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .lang-btn.active {
+            background-color: white;
+            color: #2c4d80;
+        }
+        
+        /* 游戏规则区域 */
+        .instructions {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #4a6fa5;
+        }
+        
+        .instructions h2 {
+            color: #2c4d80;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions h2 i {
+            color: #4a6fa5;
+        }
+        
+        .instructions-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .instructions-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .instructions-text p, .instructions-text li {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+        
+        .instructions-text ul {
+            padding-left: 20px;
+        }
+        
+        .instructions-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .instructions-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 情景卡片区域 */
+        .scenarios-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .scenario-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .scenario-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .scenario-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .scenario-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .scenario-card:hover .scenario-image img {
+            transform: scale(1.05);
+        }
+        
+        .scenario-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .scenario-number {
+            display: inline-block;
+            background-color: #4a6fa5;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .scenario-title {
+            font-size: 1.4rem;
+            color: #2c4d80;
+            margin-bottom: 15px;
+            min-height: 60px;
+        }
+        
+        .scenario-info {
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        
+        .info-item {
+            margin-bottom: 10px;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #4a6fa5;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .info-label i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .info-content {
+            padding-left: 28px;
+        }
+        
+        .example-dialog {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 4px solid #4a6fa5;
+        }
+        
+        .example-dialog .dialog-line {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .highlight {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+        
+        .language-point {
+            background-color: #e8f4fd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 4px solid #2196F3;
+        }
+        
+        /* 底部区域 */
+        .action-area {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+        
+        .action-area h2 {
+            color: #2c4d80;
+            margin-bottom: 20px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .practice-btn {
+            background: linear-gradient(to right, #4a6fa5, #2c4d80);
+            color: white;
+        }
+        
+        .practice-btn:hover {
+            background: linear-gradient(to right, #2c4d80, #4a6fa5);
+            box-shadow: 0 8px 15px rgba(44, 77, 128, 0.3);
+        }
+        
+        .download-btn {
+            background: linear-gradient(to right, #4CAF50, #2E7D32);
+            color: white;
+        }
+        
+        .download-btn:hover {
+            background: linear-gradient(to right, #2E7D32, #4CAF50);
+            box-shadow: 0 8px 15px rgba(46, 125, 50, 0.3);
+        }
+        
+        .random-btn {
+            background: linear-gradient(to right, #FF9800, #EF6C00);
+            color: white;
+        }
+        
+        .random-btn:hover {
+            background: linear-gradient(to right, #EF6C00, #FF9800);
+            box-shadow: 0 8px 15px rgba(239, 108, 0, 0.3);
+        }
+        
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            padding: 20px 25px;
+            background: linear-gradient(to right, #4a6fa5, #2c4d80);
+            color: white;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            color: white;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+        
+        .modal-body {
+            padding: 25px;
+        }
+        
+        .modal-scenario {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        
+        .modal-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .modal-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        
+        .modal-details {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .role-play-instructions {
+            background-color: #f0f7ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #4a6fa5;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .scenarios-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .modal-scenario {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .instructions, .action-area, .scenario-card {
+                padding: 20px 15px;
+            }
+        }
+        
+        /* 语言特定样式 */
+        .lang-zh {
+            display: block;
+        }
+        
+        .lang-en {
+            display: none;
+            font-style: italic;
+            color: #555;
+            font-size: 0.95rem;
+            margin-top: 5px;
+            border-left: 3px solid #ddd;
+            padding-left: 10px;
+        }
+        
+        .english .lang-zh {
+            display: none;
+        }
+        
+        .english .lang-en {
+            display: block;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="lang-zh">"是不是"情景对话练习</h1>
+            <h1 class="lang-en">"Shì Bú Shì" Scenario Practice</h1>
+            <p class="subtitle lang-zh">对外汉语教学互动游戏 | 练习"是不是"问句的正确使用</p>
+            <p class="subtitle lang-en">Interactive Game for Teaching Chinese as a Foreign Language | Practice the correct use of "shì bú shì" questions</p>
+            
+            <div class="language-switcher">
+                <button class="lang-btn active" id="btn-zh">中文</button>
+                <button class="lang-btn" id="btn-en">English</button>
+            </div>
+        </header>
+        
+        <section class="instructions">
+            <h2><i class="fas fa-info-circle"></i> <span class="lang-zh">游戏规则</span><span class="lang-en">Game Rules</span></h2>
+            <div class="instructions-content">
+                <div class="instructions-text">
+                    <p class="lang-zh"><strong>游戏目标：</strong>通过角色扮演练习"是不是"问句的正确用法。</p>
+                    <p class="lang-en"><strong>Game Objective:</strong> Practice the correct use of "shì bú shì" questions through role-playing.</p>
+                    
+                    <p class="lang-zh"><strong>游戏流程：</strong></p>
+                    <p class="lang-en"><strong>Game Process:</strong></p>
+                    
+                    <ul>
+                        <li class="lang-zh">1. 学生两人一组，随机选择一个情景卡</li>
+                        <li class="lang-en">1. Students work in pairs and randomly select a scenario card.</li>
+                        
+                        <li class="lang-zh">2. 分配角色A和角色B（每张卡上都有明确标注）</li>
+                        <li class="lang-en">2. Assign roles A and B (clearly marked on each card).</li>
+                        
+                        <li class="lang-zh">3. 角色A必须使用至少3个"是不是"问句来完成对话</li>
+                        <li class="lang-en">3. Role A must use at least 3 "shì bú shì" questions to complete the dialogue.</li>
+                        
+                        <li class="lang-zh">4. 准备时间：3分钟</li>
+                        <li class="lang-en">4. Preparation time: 3 minutes.</li>
+                        
+                        <li class="lang-zh">5. 角色扮演时间：每组1-2分钟表演</li>
+                        <li class="lang-en">5. Role-play time: 1-2 minutes performance per group.</li>
+                        
+                        <li class="lang-zh">6. 教师点评与反馈</li>
+                        <li class="lang-en">6. Teacher feedback and review.</li>
+                    </ul>
+                    
+                    <p class="lang-zh"><strong>语法重点：</strong>"是不是"问句结构：主语 + 是不是 + 谓语 + (宾语) + ？</p>
+                    <p class="lang-en"><strong>Grammar Focus:</strong> Structure of "shì bú shì" questions: Subject + 是不是 + Predicate + (Object) + ?</p>
+                </div>
+                <div class="instructions-image">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Students role-playing" class="lang-zh">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Students role-playing" class="lang-en">
+                </div>
+            </div>
+        </section>
+        
+        <section class="scenarios-container" id="scenarios-container">
+            <!-- 情景卡将通过JavaScript动态生成 -->
+        </section>
+        
+        <section class="action-area">
+            <h2 class="lang-zh">开始练习</h2>
+            <h2 class="lang-en">Start Practicing</h2>
+            <div class="action-buttons">
+                <button class="action-btn practice-btn" id="practice-btn">
+                    <i class="fas fa-users"></i>
+                    <span class="lang-zh">开始角色扮演练习</span>
+                    <span class="lang-en">Start Role-Play Practice</span>
+                </button>
+                <button class="action-btn random-btn" id="random-btn">
+                    <i class="fas fa-random"></i>
+                    <span class="lang-zh">随机选择情景卡</span>
+                    <span class="lang-en">Random Scenario Card</span>
+                </button>
+                <button class="action-btn download-btn" id="download-btn">
+                    <i class="fas fa-download"></i>
+                    <span class="lang-zh">下载情景卡(PDF)</span>
+                    <span class="lang-en">Download Cards (PDF)</span>
+                </button>
+            </div>
+        </section>
+        
+        <footer>
+            <p class="lang-zh">© 2023 对外汉语教学资源 | 设计用于"是不是"语法点教学</p>
+            <p class="lang-en">© 2023 Teaching Chinese as a Foreign Language Resources | Designed for "shì bú shì" grammar point teaching</p>
+        </footer>
+    </div>
+    
+    <!-- 模态框 -->
+    <div class="modal" id="scenario-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title" class="lang-zh">情景卡详情</h2>
+                <h2 id="modal-title-en" class="lang-en">Scenario Card Details</h2>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-scenario">
+                    <div class="modal-image">
+                        <img id="modal-img" src="" alt="Scenario Image">
+                    </div>
+                    <div class="modal-details">
+                        <div class="scenario-number" id="modal-number">1</div>
+                        <h3 class="scenario-title" id="modal-scenario-title"></h3>
+                        
+                        <div class="scenario-info">
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span class="lang-zh">场景</span>
+                                    <span class="lang-en">Scene</span>
+                                </div>
+                                <div class="info-content">
+                                    <p id="modal-scene-zh" class="lang-zh"></p>
+                                    <p id="modal-scene-en" class="lang-en"></p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <i class="fas fa-user-friends"></i>
+                                    <span class="lang-zh">角色</span>
+                                    <span class="lang-en">Roles</span>
+                                </div>
+                                <div class="info-content">
+                                    <p id="modal-roles-zh" class="lang-zh"></p>
+                                    <p id="modal-roles-en" class="lang-en"></p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <i class="fas fa-comments"></i>
+                                    <span class="lang-zh">对话示例</span>
+                                    <span class="lang-en">Example Dialogue</span>
+                                </div>
+                                <div class="info-content">
+                                    <div class="example-dialog" id="modal-dialog"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span class="lang-zh">语言点提示</span>
+                                    <span class="lang-en">Language Point</span>
+                                </div>
+                                <div class="info-content">
+                                    <div class="language-point">
+                                        <p id="modal-tip-zh" class="lang-zh"></p>
+                                        <p id="modal-tip-en" class="lang-en"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="role-play-instructions">
+                            <h4 class="lang-zh"><i class="fas fa-theater-masks"></i> 角色扮演任务</h4>
+                            <h4 class="lang-en"><i class="fas fa-theater-masks"></i> Role-Play Task</h4>
+                            <p class="lang-zh"><strong>要求：</strong>角色A必须使用至少3个"是不是"问句来完成对话。</p>
+                            <p class="lang-en"><strong>Requirement:</strong> Role A must use at least 3 "shì bú shì" questions to complete the dialogue.</p>
+                            <p class="lang-zh"><strong>准备时间：</strong>3分钟</p>
+                            <p class="lang-en"><strong>Preparation time:</strong> 3 minutes</p>
+                            <p class="lang-zh"><strong>表演时间：</strong>每组1-2分钟</p>
+                            <p class="lang-en"><strong>Performance time:</strong> 1-2 minutes per group</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 情景卡数据 - 更新了图片链接
+        const scenarios = [
+            {
+                id: 1,
+                titleZh: "餐厅投诉（菜品太咸）",
+                titleEn: "Restaurant Complaint (Food Too Salty)",
+                sceneZh: "在一家中餐馆，顾客觉得菜太咸。",
+                sceneEn: "In a Chinese restaurant, a customer finds the food too salty.",
+                rolesZh: "A = 顾客，B = 服务员",
+                rolesEn: "A = Customer, B = Waiter/Waitress",
+                dialogZh: [
+                    "A：服务员，这个菜<span class='highlight'>是不是</span>太咸了？你们<span class='highlight'>是不是</span>放多了盐？<span class='highlight'>是不是</span>可以帮我换一份？",
+                    "B：不好意思，我尝尝。哦，确实有点咸，我马上给您换一份。"
+                ],
+                dialogEn: [
+                    "A: Waiter, <span class='highlight'>isn't</span> this dish too salty? <span class='highlight'>Did</span> you put too much salt? <span class='highlight'>Can</span> you replace it for me?",
+                    "B: Sorry, let me taste it. Oh, it is a bit salty. I'll replace it for you right away."
+                ],
+                tipZh: "重点练习'是不是+形容词'和'是不是+可以+动词'的句型。",
+                tipEn: "Focus on practicing 'shì bú shì + adjective' and 'shì bú shì + kěyǐ + verb' sentence patterns.",
+                image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+            },
+            {
+                id: 2,
+                titleZh: "机场寻物（行李找不到）",
+                titleEn: "Airport Lost and Found (Can't Find Luggage)",
+                sceneZh: "在机场行李转盘处，乘客找不到自己的行李箱。",
+                sceneEn: "At the airport baggage carousel, a passenger cannot find their suitcase.",
+                rolesZh: "A = 乘客，B = 机场工作人员",
+                rolesEn: "A = Passenger, B = Airport Staff",
+                dialogZh: [
+                    "A：你好，我的行李<span class='highlight'>是不是</span>还没出来？这个转盘<span class='highlight'>是不是</span>坏了？<span class='highlight'>是不是</span>需要去失物招领处问问？",
+                    "B：请别着急，我帮您查一下。您的航班号<span class='highlight'>是不是</span>CA123？"
+                ],
+                dialogEn: [
+                    "A: Hello, <span class='highlight'>hasn't</span> my luggage come out yet? <span class='highlight'>Is</span> this carousel broken? <span class='highlight'>Should</span> I go to the lost and found to ask?",
+                    "B: Please don't worry, let me check for you. <span class='highlight'>Is</span> your flight number CA123?"
+                ],
+                tipZh: "练习'是不是+还没+动词'和'是不是+需要+动词'的否定疑问形式。",
+                tipEn: "Practice negative question forms like 'shì bú shì + hái méi + verb' and 'shì bú shì + xūyào + verb'.",
+                image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1160&q=80"
+            },
+            {
+                id: 3,
+                titleZh: "生日惊喜（怀疑朋友忘了生日）",
+                titleEn: "Birthday Surprise (Suspecting Friend Forgot Birthday)",
+                sceneZh: "今天是A的生日，但朋友B一整天都没提，A有点失落。",
+                sceneEn: "Today is A's birthday, but friend B hasn't mentioned it all day. A is a bit disappointed.",
+                rolesZh: "A = 寿星（假装生气），B = 朋友（准备惊喜）",
+                rolesEn: "A = Birthday Person (Pretending to be upset), B = Friend (Preparing a surprise)",
+                dialogZh: [
+                    "A：你今天<span class='highlight'>是不是</span>忘了什么事？你<span class='highlight'>是不是</span>不记得今天是什么日子了？我<span class='highlight'>是不是</span>应该提醒你？",
+                    "B：啊？今天<span class='highlight'>是不是</span>……等等，我好像真的忘了什么！"
+                ],
+                dialogEn: [
+                    "A: <span class='highlight'>Did</span> you forget something today? <span class='highlight'>Don't</span> you remember what day it is today? <span class='highlight'>Should</span> I remind you?",
+                    "B: Huh? Today <span class='highlight'>is</span>... Wait, I think I really forgot something!"
+                ],
+                tipZh: "练习用'是不是'表达猜测和委婉的抱怨，注意语调的把握。",
+                tipEn: "Practice using 'shì bú shì' to express guesses and subtle complaints, paying attention to intonation.",
+                image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+            },
+            {
+                id: 4,
+                titleZh: "商场退换货（衣服不合身）",
+                titleEn: "Mall Return/Exchange (Clothes Don't Fit)",
+                sceneZh: "在商场，顾客想退换一件昨天买的衣服。",
+                sceneEn: "At a mall, a customer wants to return/exchange a piece of clothing bought yesterday.",
+                rolesZh: "A = 顾客，B = 售货员",
+                rolesEn: "A = Customer, B = Salesperson",
+                dialogZh: [
+                    "A：你好，这件衣服我穿太小了。<span class='highlight'>是不是</span>可以退换？你们<span class='highlight'>是不是</span>有更大一号的？<span class='highlight'>是不是</span>需要小票？",
+                    "B：可以的，请给我小票。这件<span class='highlight'>是不是</span>您昨天买的？"
+                ],
+                dialogEn: [
+                    "A: Hello, this piece of clothing is too small for me. <span class='highlight'>Can</span> I return or exchange it? <span class='highlight'>Do</span> you have a larger size? <span class='highlight'>Do</span> I need the receipt?",
+                    "B: Yes, please give me the receipt. <span class='highlight'>Did</span> you buy this yesterday?"
+                ],
+                tipZh: "练习'是不是+可以/有/需要'等常用服务性问句。",
+                tipEn: "Practice common service questions like 'shì bú shì + kěyǐ/yǒu/xūyào'.",
+                image: "https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+            },
+            {
+                id: 5,
+                titleZh: "邻居噪音投诉（晚上太吵）",
+                titleEn: "Noise Complaint to Neighbor (Too Loud at Night)",
+                sceneZh: "晚上10点，楼上邻居还在开派对，声音很大。",
+                sceneEn: "At 10 PM, the upstairs neighbor is still having a party with loud music.",
+                rolesZh: "A = 楼下住户（委婉投诉），B = 楼上邻居",
+                rolesEn: "A = Downstairs Resident (Politely Complaining), B = Upstairs Neighbor",
+                dialogZh: [
+                    "A：不好意思，楼上<span class='highlight'>是不是</span>在开派对？声音<span class='highlight'>是不是</span>有点大？<span class='highlight'>是不是</span>可以稍微小一点声？",
+                    "B：啊，真抱歉！我们<span class='highlight'>是不是</span>吵到您了？马上调小声音。"
+                ],
+                dialogEn: [
+                    "A: Excuse me, <span class='highlight'>is</span> there a party upstairs? <span class='highlight'>Is</span> the sound a bit too loud? <span class='highlight'>Could</span> you turn it down a little?",
+                    "B: Oh, I'm so sorry! <span class='highlight'>Are</span> we disturbing you? I'll turn down the volume right away."
+                ],
+                tipZh: "练习用'是不是'提出委婉的请求和建议，学习礼貌用语。",
+                tipEn: "Practice using 'shì bú shì' to make polite requests and suggestions, learning polite expressions.",
+                image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+            },
+            {
+                id: 6,
+                titleZh: "网约车确认（司机找不到位置）",
+                titleEn: "Ride-Hailing Confirmation (Driver Can't Find Location)",
+                sceneZh: "用手机叫了网约车，但司机找不到上车点。",
+                sceneEn: "Called a ride-hailing car with a phone, but the driver can't find the pickup location.",
+                rolesZh: "A = 乘客（在路边等待），B = 司机（打电话）",
+                rolesEn: "A = Passenger (Waiting by the Road), B = Driver (Calling)",
+                dialogZh: [
+                    "A：您好，您<span class='highlight'>是不是</span>在人民路路口？我<span class='highlight'>是不是</span>应该穿红色衣服？您<span class='highlight'>是不是</span>看到一家咖啡馆？",
+                    "B：对，我<span class='highlight'>是不是</span>应该左转？您<span class='highlight'>是不是</span>站在公交站旁边？"
+                ],
+                dialogEn: [
+                    "A: Hello, <span class='highlight'>are</span> you at the intersection of Renmin Road? <span class='highlight'>Should</span> I be wearing red? <span class='highlight'>Do</span> you see a café?",
+                    "B: Yes, <span class='highlight'>should</span> I turn left? <span class='highlight'>Are</span> you standing next to the bus stop?"
+                ],
+                tipZh: "练习在电话中用'是不是'确认位置和身份，注意省略主语的口语表达。",
+                tipEn: "Practice using 'shì bú shì' to confirm location and identity on the phone, paying attention to subject omission in spoken language.",
+                image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+            },
+            {
+                id: 7,
+                titleZh: "健康咨询（怀疑食物过敏）",
+                titleEn: "Health Consultation (Suspected Food Allergy)",
+                sceneZh: "在医院，病人吃了海鲜后身上起红疹。",
+                sceneEn: "At the hospital, a patient developed red rashes after eating seafood.",
+                rolesZh: "A = 病人，B = 医生",
+                rolesEn: "A = Patient, B = Doctor",
+                dialogZh: [
+                    "A：医生，我<span class='highlight'>是不是</span>海鲜过敏？这些红疹<span class='highlight'>是不是</span>很严重？我<span class='highlight'>是不是</span>不能再吃海鲜了？",
+                    "B：让我检查一下。您<span class='highlight'>是不是</span>以前也这样？<span class='highlight'>是不是</span>昨晚吃的？"
+                ],
+                dialogEn: [
+                    "A: Doctor, <span class='highlight'>am</span> I allergic to seafood? <span class='highlight'>Are</span> these rashes serious? <span class='highlight'>Shouldn't</span> I eat seafood anymore?",
+                    "B: Let me examine you. <span class='highlight'>Has</span> this happened to you before? <span class='highlight'>Did</span> you eat it last night?"
+                ],
+                tipZh: "练习'是不是+形容词/能愿动词'结构，学习描述症状。",
+                tipEn: "Practice 'shì bú shì + adjective/modal verb' structures, learning to describe symptoms.",
+                image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1160&q=80"
+            },
+            {
+                id: 8,
+                titleZh: "合租矛盾（公共区域卫生）",
+                titleEn: "Shared Apartment Conflict (Common Area Cleanliness)",
+                sceneZh: "合租公寓的厨房很脏，A怀疑是B弄的。",
+                sceneEn: "The kitchen in a shared apartment is very dirty. A suspects B is responsible.",
+                rolesZh: "A = 室友A（委婉询问），B = 室友B（解释）",
+                rolesEn: "A = Roommate A (Politely Asking), B = Roommate B (Explaining)",
+                dialogZh: [
+                    "A：厨房<span class='highlight'>是不是</span>还没打扫？这个碗<span class='highlight'>是不是</span>你昨天用的？我们<span class='highlight'>是不是</span>应该排一个值日表？",
+                    "B：啊，那个碗<span class='highlight'>是不是</span>我的？对不起，我马上洗。我们<span class='highlight'>是不是</span>周末一起打扫？"
+                ],
+                dialogEn: [
+                    "A: <span class='highlight'>Hasn't</span> the kitchen been cleaned yet? <span class='highlight'>Is</span> this bowl the one you used yesterday? <span class='highlight'>Should</span> we make a cleaning schedule?",
+                    "B: Oh, <span class='highlight'>is</span> that bowl mine? Sorry, I'll wash it right away. <span class='highlight'>Should</span> we clean together on the weekend?"
+                ],
+                tipZh: "练习用'是不是'提出共同行动的建议，学习处理合租关系的表达。",
+                tipEn: "Practice using 'shì bú shì' to suggest joint actions, learning expressions for handling shared living situations.",
+                image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+            },
+            {
+                id: 9,
+                titleZh: "课堂疑问（没听懂老师讲的语法）",
+                titleEn: "Classroom Question (Didn't Understand Teacher's Grammar Explanation)",
+                sceneZh: "下课后，学生去问老师一个语法问题。",
+                sceneEn: "After class, a student goes to ask the teacher a grammar question.",
+                rolesZh: "A = 学生，B = 老师",
+                rolesEn: "A = Student, B = Teacher",
+                dialogZh: [
+                    "A：老师，刚才的'把'字句我<span class='highlight'>是不是</span>没听懂？这个句子<span class='highlight'>是不是</span>写错了？我<span class='highlight'>是不是</span>应该多练习？",
+                    "B：这个结构<span class='highlight'>是不是</span>很难？你<span class='highlight'>是不是</span>觉得动词的位置不好记？"
+                ],
+                dialogEn: [
+                    "A: Teacher, <span class='highlight'>didn't</span> I understand the 'bǎ' sentence structure just now? <span class='highlight'>Is</span> this sentence written incorrectly? <span class='highlight'>Should</span> I practice more?",
+                    "B: <span class='highlight'>Is</span> this structure difficult? <span class='highlight'>Do</span> you think the verb position is hard to remember?"
+                ],
+                tipZh: "练习用'是不是'进行学习相关的自我评估和寻求帮助。",
+                tipEn: "Practice using 'shì bú shì' for self-assessment related to learning and seeking help.",
+                image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1122&q=80"
+            },
+            {
+                id: 10,
+                titleZh: "旅行计划确认（朋友间商量）",
+                titleEn: "Travel Plan Confirmation (Discussing Between Friends)",
+                sceneZh: "两个朋友在商量周末的短途旅行计划。",
+                sceneEn: "Two friends are discussing a weekend trip plan.",
+                rolesZh: "A = 朋友A（爱操心），B = 朋友B（随性）",
+                rolesEn: "A = Friend A (Worrier), B = Friend B (Easygoing)",
+                dialogZh: [
+                    "A：我们<span class='highlight'>是不是</span>应该早点出发？<span class='highlight'>是不是</span>要提前订票？天气<span class='highlight'>是不是</span>会下雨？",
+                    "B：你<span class='highlight'>是不是</span>想太多了？我们<span class='highlight'>是不是</span>放松一点更好？"
+                ],
+                dialogEn: [
+                    "A: <span class='highlight'>Should</span> we leave early? <span class='highlight'>Should</span> we book tickets in advance? <span class='highlight'>Will</span> it rain?",
+                    "B: <span class='highlight'>Are</span> you overthinking? <span class='highlight'>Wouldn't</span> it be better if we relax a bit?"
+                ],
+                tipZh: "练习用'是不是'表达担忧、提出建议，并学习朋友间轻松的语气。",
+                tipEn: "Practice using 'shì bú shì' to express worries, make suggestions, and learn casual tones between friends.",
+                image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+            }
+        ];
+
+        // 初始化变量
+        let currentLanguage = 'zh';
+        const scenariosContainer = document.getElementById('scenarios-container');
+        const modal = document.getElementById('scenario-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const randomBtn = document.getElementById('random-btn');
+        const practiceBtn = document.getElementById('practice-btn');
+        const downloadBtn = document.getElementById('download-btn');
+        const langZhBtn = document.getElementById('btn-zh');
+        const langEnBtn = document.getElementById('btn-en');
+
+        // 初始化页面
+        function initPage() {
+            renderScenarioCards();
+            setupEventListeners();
+        }
+
+        // 渲染情景卡片
+        function renderScenarioCards() {
+            scenariosContainer.innerHTML = '';
+            
+            scenarios.forEach(scenario => {
+                const card = document.createElement('div');
+                card.className = 'scenario-card';
+                card.dataset.id = scenario.id;
+                
+                card.innerHTML = `
+                    <div class="scenario-image">
+                        <img src="${scenario.image}" alt="${scenario.titleZh}">
+                    </div>
+                    <div class="scenario-content">
+                        <div class="scenario-number">${scenario.id}</div>
+                        <h3 class="scenario-title">
+                            <span class="lang-zh">${scenario.titleZh}</span>
+                            <span class="lang-en">${scenario.titleEn}</span>
+                        </h3>
+                        
+                        <div class="scenario-info">
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span class="lang-zh">场景</span>
+                                    <span class="lang-en">Scene</span>
+                                </div>
+                                <div class="info-content">
+                                    <p class="lang-zh">${scenario.sceneZh}</p>
+                                    <p class="lang-en">${scenario.sceneEn}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-label">
+                                    <i class="fas fa-user-friends"></i>
+                                    <span class="lang-zh">角色</span>
+                                    <span class="lang-en">Roles</span>
+                                </div>
+                                <div class="info-content">
+                                    <p class="lang-zh">${scenario.rolesZh}</p>
+                                    <p class="lang-en">${scenario.rolesEn}</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="action-btn practice-btn view-details-btn" style="margin-top: auto; padding: 10px 20px;">
+                            <i class="fas fa-eye"></i>
+                            <span class="lang-zh">查看详情</span>
+                            <span class="lang-en">View Details</span>
+                        </button>
+                    </div>
+                `;
+                
+                scenariosContainer.appendChild(card);
+                
+                // 为查看详情按钮添加事件
+                const viewBtn = card.querySelector('.view-details-btn');
+                viewBtn.addEventListener('click', () => openModal(scenario.id));
+            });
+        }
+
+        // 打开模态框显示情景详情
+        function openModal(scenarioId) {
+            const scenario = scenarios.find(s => s.id === scenarioId);
+            if (!scenario) return;
+            
+            // 更新模态框内容
+            document.getElementById('modal-number').textContent = scenario.id;
+            document.getElementById('modal-scenario-title').innerHTML = `
+                <span class="lang-zh">${scenario.titleZh}</span>
+                <span class="lang-en">${scenario.titleEn}</span>
+            `;
+            
+            document.getElementById('modal-img').src = scenario.image;
+            document.getElementById('modal-img').alt = scenario.titleZh;
+            
+            document.getElementById('modal-scene-zh').textContent = scenario.sceneZh;
+            document.getElementById('modal-scene-en').textContent = scenario.sceneEn;
+            
+            document.getElementById('modal-roles-zh').textContent = scenario.rolesZh;
+            document.getElementById('modal-roles-en').textContent = scenario.rolesEn;
+            
+            // 更新对话示例
+            const dialogContainer = document.getElementById('modal-dialog');
+            dialogContainer.innerHTML = '';
+            scenario.dialogZh.forEach((line, index) => {
+                const lineDiv = document.createElement('div');
+                lineDiv.className = 'dialog-line';
+                lineDiv.innerHTML = `
+                    <p class="lang-zh">${line}</p>
+                    <p class="lang-en">${scenario.dialogEn[index]}</p>
+                `;
+                dialogContainer.appendChild(lineDiv);
+            });
+            
+            document.getElementById('modal-tip-zh').textContent = scenario.tipZh;
+            document.getElementById('modal-tip-en').textContent = scenario.tipEn;
+            
+            // 显示模态框
+            modal.style.display = 'flex';
+        }
+
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 关闭模态框
+            closeModalBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+            
+            // 点击模态框外部关闭
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // 随机选择情景卡
+            randomBtn.addEventListener('click', () => {
+                const randomId = Math.floor(Math.random() * scenarios.length) + 1;
+                openModal(randomId);
+            });
+            
+            // 开始练习按钮
+            practiceBtn.addEventListener('click', () => {
+                const randomId = Math.floor(Math.random() * scenarios.length) + 1;
+                openModal(randomId);
+                
+                // 滚动到顶部
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // 下载按钮
+            downloadBtn.addEventListener('click', () => {
+                alert(currentLanguage === 'zh' 
+                    ? 'PDF下载功能需要后端支持。您可以将此页面打印为PDF文件。' 
+                    : 'PDF download requires backend support. You can print this page as a PDF file.');
+            });
+            
+            // 语言切换
+            langZhBtn.addEventListener('click', () => {
+                setLanguage('zh');
+                langZhBtn.classList.add('active');
+                langEnBtn.classList.remove('active');
+            });
+            
+            langEnBtn.addEventListener('click', () => {
+                setLanguage('en');
+                langEnBtn.classList.add('active');
+                langZhBtn.classList.remove('active');
+            });
+        }
+
+        // 设置语言
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            document.body.className = lang;
+            
+            // 更新标题
+            document.querySelectorAll('.lang-zh, .lang-en').forEach(element => {
+                if (element.classList.contains(`lang-${lang}`)) {
+                    element.style.display = 'block';
+                } else {
+                    element.style.display = 'none';
+                }
+            });
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>
